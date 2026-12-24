@@ -1,0 +1,8 @@
+schema = 1
+id = "usage-compact"
+name = "Usage Compact"
+version = "0.1.0"
+description = "Shrinks the widget bar's AI usage widgets to logo, gauge and percentage when the bar is narrow."
+icon = "gauge"
+window = "window.luau"
+styles = ["compact.css"]

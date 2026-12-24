@@ -1,0 +1,1 @@
+-- The plugin is compact.css; Tern loads no package without an entry.

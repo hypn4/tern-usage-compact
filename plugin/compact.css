@@ -1,0 +1,53 @@
+/* While the widget bar is narrower than this, the usage widgets keep their
+   logo, gauge and percentage and stand close together; the card on hover still
+   has the rest. It is the bar's own width, not the window's: vertical tabs
+   take theirs from it. Raise it if the bar overflows sooner. The .wg-* names
+   are Tern's internal ones (1.0.3, app/tern/styles/widgets.css and
+   skins/usage.css). */
+#widgetbar {
+	container: usage-compact / inline-size;
+}
+@container usage-compact (width <= 1200px) {
+	#widgetbar .wg[data-widget^='usage:'] {
+		gap: 4px;
+		/* .wg-usage-room is an unseen copy that reserves the widest text's width */
+		:is(.wg-usage-k, .wg-usage-r, .wg-usage-room) {
+			display: none;
+		}
+		/* The Windows style reserves its percentage's width in the figure itself. */
+		.wg-usage-win .wg-usage-v::before {
+			display: none;
+		}
+		.wg-usage-win .wg-fig-v {
+			position: static;
+		}
+		/* The Windows style shows every limit: keep the fullest, the one with a
+		   reset, since the percentages lose their labels. */
+		.wg-usage-stack:has(.wg-usage-r:not(.none)) .wg-usage-win:has(.wg-usage-r.none) {
+			display: none;
+		}
+	}
+	/* Neighbours stand 10px apart instead of 18px, in the Plain look only: the
+	   others draw a capsule or a hairline in that space. */
+	html.tn-wl-plain #widgetbar .wg[data-widget^='usage:'] + .wg-host + .wg[data-widget^='usage:'] {
+		margin-left: -8px;
+	}
+}
+/* The same in the editor at any width. A dragged copy and the gallery's tiles
+   are outside the bar, so they can't follow its width, and Tern picks the drop
+   place from the copy's middle: a copy wider than its widget lands off. */
+:is(#widgetbar.editing, .wg-pv, .wg-ghost) .wg[data-widget^='usage:'] {
+	gap: 4px;
+	:is(.wg-usage-k, .wg-usage-r, .wg-usage-room) {
+		display: none;
+	}
+	.wg-usage-win .wg-usage-v::before {
+		display: none;
+	}
+	.wg-usage-win .wg-fig-v {
+		position: static;
+	}
+	.wg-usage-stack:has(.wg-usage-r:not(.none)) .wg-usage-win:has(.wg-usage-r.none) {
+		display: none;
+	}
+}

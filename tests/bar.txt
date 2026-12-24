@@ -1,0 +1,44 @@
+# The bar's content is the window less 32px: just above the threshold, at it,
+# and far below it.
+size 1233 600
+ready
+widgets fixture
+widgets set cwd git run spacer cpu memory agents usage:anthropic@ring usage:openai-codex@ring usage:github-copilot version
+wait 500
+shot wide
+size 1232 600
+wait 500
+shot narrow
+size 760 600
+wait 500
+shot tiny
+hover "#widgetbar .wg[data-widget='usage:anthropic']"
+wait 1200
+expect-node ".wgc[data-widget='usage:anthropic']"
+shot card
+move 300 200
+wait 1200
+# The Windows style with several limits, and the Accounts style.
+size 1232 600
+widgets set spacer usage:anthropic usage:anthropic@bar version
+wait 500
+shot styles
+size 1233 600
+wait 500
+shot styles-wide
+# The other looks keep their own spacing.
+size 1232 600
+widgets look pills
+wait 500
+shot pills
+widgets look divided
+wait 500
+shot divided
+widgets look plain
+# A wide window whose vertical tabs leave the bar narrow, in a larger font.
+size 1400 600
+ui-font-size 14
+tabs vertical
+widgets set cwd git run spacer cpu memory agents usage:anthropic@ring usage:openai-codex@ring usage:github-copilot version
+wait 1100
+shot sidebar
